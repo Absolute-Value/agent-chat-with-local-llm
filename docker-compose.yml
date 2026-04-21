@@ -1,0 +1,48 @@
+services:
+  # --- vLLM 推論エンジン ---
+  vllm:
+    image: vllm/vllm-openai:gemma4
+    container_name: vllm-gemma
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - ./vllm_data:/root/.cache/huggingface
+    ports:
+      - "10001:8000"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command:
+      - "google/gemma-4-E4B-it" # モデル名をポジショナル引数として配置
+      - "--max-model-len"
+      - "32768"
+      - "--gpu-memory-utilization"
+      - "0.70"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+
+  # --- FastAPI ウェブアプリ ---
+  web-app:
+    image: python:3.11-slim
+    container_name: fastapi-web
+    volumes:
+      - ./web_app:/app
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    environment:
+      - VLLM_API_URL=http://vllm:8000/v1
+    command: >
+      sh -c "pip install fastapi uvicorn jinja2 openai python-multipart &&
+             uvicorn main:app --host 0.0.0.0 --port 8080 --reload"
+    depends_on:
+      - vllm
