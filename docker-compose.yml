@@ -30,19 +30,14 @@ services:
       - "--port"
       - "8000"
 
-  # --- FastAPI ウェブアプリ ---
+  # --- Streamlit ウェブアプリ ---
   web-app:
-    image: python:3.11-slim
-    container_name: fastapi-web
+    build: ./web_app
+    container_name: streamlit_chat
     volumes:
       - ./web_app:/app
-    working_dir: /app
+      - ./data:/data
     ports:
-      - "8080:8080"
-    environment:
-      - VLLM_API_URL=http://vllm:8000/v1
-    command: >
-      sh -c "pip install fastapi uvicorn jinja2 openai python-multipart &&
-             uvicorn main:app --host 0.0.0.0 --port 8080 --reload"
+      - "8080:8501"
     depends_on:
       - vllm
