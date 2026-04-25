@@ -68,9 +68,9 @@ def load_messages(chat_id):
     return [{"role": row[0], "content": row[1], "image": row[2], "model_id": row[3]} for row in c.fetchall()]
 
 def create_new_chat_id():
-    c.execute("SELECT seq FROM sqlite_sequence WHERE name='chats'")
+    c.execute("SELECT MAX(id) FROM chats")
     result = c.fetchone()
-    if result is None:
+    if result is None or result[0] is None:
         return 1
     else:
         return int(result[0]) + 1
