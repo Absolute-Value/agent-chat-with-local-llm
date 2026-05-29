@@ -22,7 +22,7 @@ services:
     command:
       - "google/gemma-4-E4B-it" # モデル名をポジショナル引数として配置
       - "--max-model-len"
-      - "32768"
+      - "100000"
       - "--gpu-memory-utilization"
       - "0.38"
       - "--host"
