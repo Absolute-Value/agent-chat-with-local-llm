@@ -30,14 +30,11 @@ services:
       - "--port"
       - "8000"
 
-  # --- Streamlit ウェブアプリ ---
-  web-app:
-    build: ./web_app
-    container_name: streamlit_chat
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
     volumes:
-      - ./web_app:/app
-      - ./data:/data
+      - ./data:/app/backend/data
     ports:
-      - "8080:8501"
+      - "8080:8080"
     depends_on:
       - vllm
