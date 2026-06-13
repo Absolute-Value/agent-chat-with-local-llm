@@ -32,6 +32,19 @@ services:
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
+    environment:
+      - ENABLE_SIGNUP=True
+      - OPENAI_API_BASE_URL=http://vllm:8000/v1
+      - ENABLE_OLLAMA_API=False
+      - DEFAULT_MODELS=google/gemma-4-E4B-it
+      - DEFAULT_PINNED_MODELS=google/gemma-4-E4B-it
+      - DEFAULT_USER_ROLE=user
+      - ENABLE_CALENDAR=False
+      - ENABLE_EVALUATION_ARENA_MODELS=False
+      - ENABLE_MESSAGE_RATING=False
+      - ENABLE_COMMUNITY_SHARING=False
+    env_file:
+      - .env
     volumes:
       - ./data:/app/backend/data
     ports:
