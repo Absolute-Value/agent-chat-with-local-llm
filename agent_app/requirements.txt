@@ -1,0 +1,4 @@
+agno[os]
+streamlit
+openai
+ddgs

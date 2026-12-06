@@ -3,3 +3,4 @@ vllm_data/
 __pycache__/
 
 .env
+agent_data/
