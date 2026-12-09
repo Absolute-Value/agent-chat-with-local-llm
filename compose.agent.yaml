@@ -2,7 +2,10 @@ services:
   agent-app:
     build: ./agent_app
     container_name: agent_app
+    # rootではなくホストのユーザーで動かし、agent_dataがroot所有にならないようにする
+    user: "${PUID:-1000001}:${PGID:-1000001}"
     environment:
+      - HOME=/tmp
       - AGENT_TOKEN=${AGENT_TOKEN:-}
     volumes:
       - ./agent_app:/app

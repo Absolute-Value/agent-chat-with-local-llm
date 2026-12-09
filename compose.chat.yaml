@@ -1,7 +1,12 @@
 services:
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
+    # rootではなくホストのユーザーで動かし、dataがroot所有にならないようにする
+    user: "${PUID:-1000001}:${PGID:-1000001}"
     environment:
+      - HOME=/app/backend/data
+      # 非rootではキー用ファイルを書けないため、.envから渡す
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?.envにWEBUI_SECRET_KEYを設定してください}
       - ENABLE_SIGNUP=True
       - OPENAI_API_BASE_URL=http://vllm:8000/v1
       - ENABLE_OLLAMA_API=False

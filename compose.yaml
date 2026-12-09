@@ -4,11 +4,19 @@ services:
     image: vllm/vllm-openai:gemma4
     container_name: vllm-gemma
     runtime: nvidia
+    # rootではなくホストのユーザーで動かし、vllm_dataがroot所有にならないようにする
+    user: "${PUID:-1000001}:${PGID:-1000001}"
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
       - HF_TOKEN=${HF_TOKEN}
+      # 非rootではホームがないため、キャッシュ類をvllm_dataに向ける
+      - HOME=/cache
+      - HF_HOME=/cache
+      - XDG_CACHE_HOME=/cache/.cache
+      - USER=vllm
+      - LOGNAME=vllm
     volumes:
-      - ./vllm_data:/root/.cache/huggingface
+      - ./vllm_data:/cache
     ports:
       - "10001:8000"
     ipc: host
